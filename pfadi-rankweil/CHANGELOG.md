@@ -8,6 +8,12 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.13.1] – 2026-11-29
+### Geändert
+- Mitmach-Banner: Der Standardtext „Komm vorbei und schnuppere …“ ist entfernt – das Banner zeigt
+  nur Überschrift und Button. Wurde der Text im Customizer gespeichert, dort unter
+  Mitmach-Banner → Text leeren.
+
 ## [1.13.0] – 2026-11-24
 ### Geändert
 - Startseite: Die Widgets der Seitenleiste („Neues aus der Gruppe“, „Wichtiges“, Newsletter)

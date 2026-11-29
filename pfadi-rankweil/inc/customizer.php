@@ -345,7 +345,7 @@ function pfadi_customize_register( $wp_customize ) {
 	$section( 'pfadi_cta', __( 'Startseite: Mitmach-Banner', 'pfadi-rankweil' ), 60 );
 	$add( 'pfadi_cta_enable', 'pfadi_cta', __( 'Banner anzeigen', 'pfadi-rankweil' ), 'checkbox', true );
 	$add( 'pfadi_cta_title', 'pfadi_cta', __( 'Überschrift', 'pfadi-rankweil' ), 'text', 'Lust auf Abenteuer?' );
-	$add( 'pfadi_cta_text', 'pfadi_cta', __( 'Text', 'pfadi-rankweil' ), 'textarea', 'Komm vorbei und schnuppere in eine Heimstunde – wir freuen uns auf dich!' );
+	$add( 'pfadi_cta_text', 'pfadi_cta', __( 'Text', 'pfadi-rankweil' ), 'textarea', '' );
 	$add( 'pfadi_cta_btn_text', 'pfadi_cta', __( 'Button-Text', 'pfadi-rankweil' ), 'text', 'Zur Anmeldung' );
 	$add( 'pfadi_cta_btn_url', 'pfadi_cta', __( 'Button-Link', 'pfadi-rankweil' ), 'url', '/anmeldung/' );
 

@@ -6,7 +6,7 @@
  */
 
 $title = pfadi_mod( 'pfadi_cta_title', 'Lust auf Abenteuer?' );
-$text  = pfadi_mod( 'pfadi_cta_text', 'Komm vorbei und schnuppere in eine Heimstunde – wir freuen uns auf dich!' );
+$text  = pfadi_mod( 'pfadi_cta_text', '' );
 $btn   = pfadi_mod( 'pfadi_cta_btn_text', 'Zur Anmeldung' );
 $url   = pfadi_url( pfadi_mod( 'pfadi_cta_btn_url', '/anmeldung/' ) );
 ?>
