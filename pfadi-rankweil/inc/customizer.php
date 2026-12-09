@@ -20,7 +20,10 @@ function pfadi_stufen_defaults() {
 			'age'   => '8–11 Jahre',
 			'text'  => 'Spielen, basteln, Abenteuer erleben – gemeinsam die Welt entdecken.',
 			'color' => '#FBBB21', // PPÖ WiWö
-			'url'   => '/stufen/wichtel/',
+			'url'   => '/wichtel/',
+			'label' => 'Wichtel',
+			'url2'  => '/woelflinge/',
+			'label2' => 'Wölflinge',
 			'cats'  => 'wichtel,woelflinge',
 		),
 		2 => array(
@@ -29,7 +32,10 @@ function pfadi_stufen_defaults() {
 			'age'   => '11–14 Jahre',
 			'text'  => 'Patrulle, Lagerfeuer, Hike: Verantwortung übernehmen und draußen sein.',
 			'color' => '#159A34', // PPÖ GuSp
-			'url'   => '/stufen/guides/',
+			'url'   => '/guides/',
+			'label' => 'Guides',
+			'url2'  => '/spaeher/',
+			'label2' => 'Späher',
 			'cats'  => 'guides,spaeher',
 		),
 		3 => array(
@@ -38,7 +44,10 @@ function pfadi_stufen_defaults() {
 			'age'   => '14–17 Jahre',
 			'text'  => 'Eigene Projekte planen, Grenzen testen und Unternehmungen wagen.',
 			'color' => '#0B4697', // PPÖ CaEx
-			'url'   => '/stufen/caravelles/',
+			'url'   => '/caravelles/',
+			'label' => 'Caravelles',
+			'url2'  => '/explorer/',
+			'label2' => 'Explorer',
 			'cats'  => 'caravelles,explorer',
 		),
 		4 => array(
@@ -47,7 +56,10 @@ function pfadi_stufen_defaults() {
 			'age'   => '17–20 Jahre',
 			'text'  => 'Gemeinschaft, Engagement und internationale Abenteuer.',
 			'color' => '#E62336', // PPÖ RaRo
-			'url'   => '/stufen/ranger/',
+			'url'   => '/ranger/',
+			'label' => 'Ranger',
+			'url2'  => '/rover/',
+			'label2' => 'Rover',
 			'cats'  => 'ranger,rover',
 		),
 	);
@@ -313,7 +325,10 @@ function pfadi_customize_register( $wp_customize ) {
 		$add( "pfadi_stufe{$i}_text", 'pfadi_stufen', $p . __( 'Text', 'pfadi-rankweil' ), 'textarea', $d['text'] );
 		$add( "pfadi_stufe{$i}_color", 'pfadi_stufen', $p . __( 'Farbe', 'pfadi-rankweil' ), 'color', $d['color'] );
 		$add( "pfadi_stufe{$i}_image", 'pfadi_stufen', $p . __( 'Bild (optional)', 'pfadi-rankweil' ), 'image', '' );
-		$add( "pfadi_stufe{$i}_url", 'pfadi_stufen', $p . __( 'Link', 'pfadi-rankweil' ), 'url', $d['url'] );
+		$add( "pfadi_stufe{$i}_url", 'pfadi_stufen', $p . __( 'Link 1', 'pfadi-rankweil' ), 'url', $d['url'] );
+		$add( "pfadi_stufe{$i}_label", 'pfadi_stufen', $p . __( 'Link 1: Beschriftung (leer = ganze Kachel verlinkt, „Mehr erfahren“)', 'pfadi-rankweil' ), 'text', $d['label'] );
+		$add( "pfadi_stufe{$i}_url2", 'pfadi_stufen', $p . __( 'Link 2', 'pfadi-rankweil' ), 'url', $d['url2'] );
+		$add( "pfadi_stufe{$i}_label2", 'pfadi_stufen', $p . __( 'Link 2: Beschriftung', 'pfadi-rankweil' ), 'text', $d['label2'] );
 		$add( "pfadi_stufe{$i}_cats", 'pfadi_stufen', $p . __( 'Kategorien (Slugs, mit Komma) – bekommen die Stufenfarbe', 'pfadi-rankweil' ), 'text', $d['cats'] );
 	}
 

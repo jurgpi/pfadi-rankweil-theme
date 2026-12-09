@@ -8,6 +8,13 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.15.0] – 2026-12-09
+### Neu
+- Stufen-Kacheln auf der Startseite: zwei Links je Stufe statt einem – z. B. „Wichtel“ und „Wölflinge“.
+  Bisher führte jede Kachel nur zur ersten Gruppe (Wichtel, Guides, Caravelles, Ranger); Wölflinge, Späher,
+  Explorer und Rover waren von der Startseite aus nicht erreichbar. Links und Beschriftungen im Customizer
+  unter *Startseite: Stufen*; ohne Beschriftungen bleibt die ganze Kachel verlinkt wie bisher.
+
 ## [1.14.2] – 2026-12-09
 ### Behoben
 - Galerie-Spalten (Nachtrag zu 1.14.1): Die Korrektur griff nicht, weil WordPress pro Galerie eine eigene
