@@ -8,6 +8,14 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.14.0] – 2026-12-09
+### Neu
+- Bilder vergrößern per Klick: Einzelbilder und Fotostrecken (Galerie-Block) öffnen sich beim Anklicken groß
+  und lassen sich durchblättern (WordPress-Lightbox, ab WordPress 6.4). Gilt für alle Beiträge und Seiten,
+  auch ältere; pro Bild im Editor unter „Bei Klick vergrößern“ abschaltbar. Bilder in Widgets und im
+  Fußbereich sind ausgenommen.
+- Vergrößerte Bilder auf deckendem dunklem Grund mit weißen Knöpfen und sichtbarem Tastatur-Fokus.
+
 ## [1.13.1] – 2026-11-29
 ### Geändert
 - Mitmach-Banner: Der Standardtext „Komm vorbei und schnuppere …“ ist entfernt – das Banner zeigt

@@ -297,3 +297,56 @@ function pfadi_nav_submenu_toggle( $item_output, $item, $depth, $args ) {
 	return $item_output;
 }
 add_filter( 'walker_nav_menu_start_el', 'pfadi_nav_submenu_toggle', 10, 4 );
+
+/**
+ * Bilder und Fotostrecken (Galerie-Block) öffnen sich per Klick groß und lassen sich durchblättern
+ * (WordPress-Lightbox, ab WordPress 6.4). Gilt für alle Beiträge und Seiten, auch ältere;
+ * pro Bild im Editor unter „Bei Klick vergrößern“ abschaltbar.
+ */
+add_filter(
+	'wp_theme_json_data_theme',
+	function ( $theme_json ) {
+		return $theme_json->update_with(
+			array(
+				'version'  => 2,
+				'settings' => array(
+					'blocks' => array(
+						'core/image' => array(
+							'lightbox' => array(
+								'enabled'      => true,
+								'allowEditing' => true,
+							),
+						),
+					),
+				),
+			)
+		);
+	}
+);
+
+/**
+ * Vergrößern nur für Bilder im Beitrags-/Seiteninhalt, nicht in Widgets der Seitenleiste oder im Fußbereich.
+ * Während the_content läuft, ist der Merker gesetzt; außerhalb wird die Lightbox abgeschaltet,
+ * sofern sie im Editor nicht ausdrücklich eingeschaltet wurde.
+ */
+function pfadi_content_start( $content ) {
+	$GLOBALS['pfadi_in_content'] = ( $GLOBALS['pfadi_in_content'] ?? 0 ) + 1;
+	return $content;
+}
+function pfadi_content_end( $content ) {
+	$GLOBALS['pfadi_in_content'] = max( 0, ( $GLOBALS['pfadi_in_content'] ?? 1 ) - 1 );
+	return $content;
+}
+add_filter( 'the_content', 'pfadi_content_start', 1 );
+add_filter( 'the_content', 'pfadi_content_end', PHP_INT_MAX );
+
+function pfadi_lightbox_only_in_content( $parsed_block ) {
+	if ( 'core/image' !== ( $parsed_block['blockName'] ?? '' ) || ! empty( $GLOBALS['pfadi_in_content'] ) ) {
+		return $parsed_block;
+	}
+	if ( ! isset( $parsed_block['attrs']['lightbox']['enabled'] ) ) {
+		$parsed_block['attrs']['lightbox'] = array( 'enabled' => false );
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'pfadi_lightbox_only_in_content' );

@@ -588,6 +588,19 @@ a.stufe:hover .stufe__more .icon { transform: translateX(4px); }
 .entry-content th { background: var(--tint); }
 .wp-block-gallery { gap: 10px !important; }
 .wp-block-gallery img { border-radius: 12px !important; }
+
+/* Bilder vergrößern (Lightbox): deckender dunkler Grund – die Seite scheint beim Durchblättern nicht durch,
+   im Dunkelmodus kein heller Blitz; weiße Knöpfe mit sichtbarem Tastatur-Fokus. */
+.wp-lightbox-overlay .scrim { background-color: var(--c-dark) !important; opacity: 1 !important; }
+.wp-lightbox-overlay .wp-lightbox-close-button,
+.wp-lightbox-overlay .wp-lightbox-navigation-button { color: #fff !important; border-radius: 999px; }
+.wp-lightbox-overlay .wp-lightbox-close-button svg,
+.wp-lightbox-overlay .wp-lightbox-navigation-button svg { fill: currentColor; }
+.wp-lightbox-overlay .wp-lightbox-close-button:hover,
+.wp-lightbox-overlay .wp-lightbox-navigation-button:hover { background: rgba(255, 255, 255, .12) !important; }
+.wp-lightbox-overlay button:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; }
+.wp-lightbox-overlay img { border-radius: 8px; }
+.wp-lightbox-container img { cursor: zoom-in; }
 .wp-block-button__link { border-radius: 999px; background: var(--c-accent); font-weight: 700; padding: .85em 1.5em; }
 .is-style-outline .wp-block-button__link { color: var(--c-link); border-color: currentColor; background: none; }
 .alignwide { margin-left: calc(-1 * min(8vw, 120px)); margin-right: calc(-1 * min(8vw, 120px)); max-width: none; }
