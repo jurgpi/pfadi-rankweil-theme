@@ -586,7 +586,10 @@ a.stufe:hover .stufe__more .icon { transform: translateX(4px); }
 .entry-content table { width: 100%; border-collapse: collapse; background: var(--c-surface); border-radius: var(--radius-sm); overflow: hidden; }
 .entry-content th, .entry-content td { padding: .7rem 1rem; border-bottom: 1px solid var(--c-line); text-align: left; }
 .entry-content th { background: var(--tint); }
+/* Abstand auch in die WordPress-Spaltenrechnung geben – sonst passt die letzte Spalte nicht
+   mehr in die Zeile und jedes Bild rutscht in eine eigene Zeile (sieht aus wie Einzelbilder). */
 .wp-block-gallery { gap: 10px !important; }
+.wp-block-gallery.has-nested-images { --wp--style--unstable-gallery-gap: 10px; }
 .wp-block-gallery img { border-radius: 12px !important; }
 
 /* Bilder vergrößern (Lightbox): deckender dunkler Grund – die Seite scheint beim Durchblättern nicht durch,

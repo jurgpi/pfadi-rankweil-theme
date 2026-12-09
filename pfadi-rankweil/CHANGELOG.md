@@ -8,6 +8,12 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.14.1] – 2026-12-09
+### Behoben
+- Galerien zeigen wieder die eingestellte Spaltenzahl. Der Bildabstand des Themes passte nicht zur
+  Spaltenrechnung von WordPress, dadurch rutschte das letzte Bild jeder Zeile nach unten – 2-spaltige
+  Galerien sahen aus wie Einzelbilder, 3-spaltige zeigten nur 2 Bilder pro Zeile.
+
 ## [1.14.0] – 2026-12-09
 ### Neu
 - Bilder vergrößern per Klick: Einzelbilder und Fotostrecken (Galerie-Block) öffnen sich beim Anklicken groß
