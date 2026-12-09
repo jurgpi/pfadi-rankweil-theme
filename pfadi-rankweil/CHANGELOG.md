@@ -8,6 +8,11 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.14.2] – 2026-12-09
+### Behoben
+- Galerie-Spalten (Nachtrag zu 1.14.1): Die Korrektur griff nicht, weil WordPress pro Galerie eine eigene
+  Abstandsregel in den Seitenkopf schreibt. Das Theme setzt jetzt den Standardwert, den diese Regel abfragt.
+
 ## [1.14.1] – 2026-12-09
 ### Behoben
 - Galerien zeigen wieder die eingestellte Spaltenzahl. Der Bildabstand des Themes passte nicht zur

@@ -589,7 +589,9 @@ a.stufe:hover .stufe__more .icon { transform: translateX(4px); }
 /* Abstand auch in die WordPress-Spaltenrechnung geben – sonst passt die letzte Spalte nicht
    mehr in die Zeile und jedes Bild rutscht in eine eigene Zeile (sieht aus wie Einzelbilder). */
 .wp-block-gallery { gap: 10px !important; }
-.wp-block-gallery.has-nested-images { --wp--style--unstable-gallery-gap: 10px; }
+/* Standardwert, den WordPress für jede Galerie abfragt (die eigene Regel pro Galerie steht im Seitenkopf
+   und würde einen direkt gesetzten Wert überschreiben). */
+.wp-block-gallery { --wp--style--gallery-gap-default: 10px; }
 .wp-block-gallery img { border-radius: 12px !important; }
 
 /* Bilder vergrößern (Lightbox): deckender dunkler Grund – die Seite scheint beim Durchblättern nicht durch,
