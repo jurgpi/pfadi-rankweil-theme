@@ -21,6 +21,7 @@ require PFADI_DIR . '/inc/migration.php';
 require PFADI_DIR . '/inc/compat-hitmag.php';
 require PFADI_DIR . '/inc/updater.php';
 require PFADI_DIR . '/inc/issuu.php';
+require PFADI_DIR . '/inc/opengraph.php';
 
 /**
  * Theme-Grundeinstellungen.

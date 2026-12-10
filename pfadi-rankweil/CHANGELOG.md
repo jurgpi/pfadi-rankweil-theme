@@ -8,6 +8,13 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.17.0] – 2026-12-10
+### Neu
+- Vorschaudaten fürs Teilen (Open Graph) für WhatsApp, Facebook, Signal, Telegram & Co.: Titel, Kurztext und
+  Bild. Bild: Beitragsbild, sonst erstes Foto im Inhalt, sonst „Vorschaubild beim Teilen“ (Customizer →
+  Website-Informationen), sonst Website-Icon – jeweils in einer Größe unter ca. 300 KB für WhatsApp.
+  Ist ein SEO-Plugin aktiv (Yoast, Rank Math …), gibt das Theme nichts aus.
+
 ## [1.16.0] – 2026-12-10
 ### Neu
 - Knopf „Beitrag bearbeiten“ bzw. „Seite bearbeiten“ am Ende des Inhalts – nur sichtbar für angemeldete
