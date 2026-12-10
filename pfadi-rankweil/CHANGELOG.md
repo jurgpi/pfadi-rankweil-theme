@@ -8,6 +8,12 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.17.1] – 2026-12-10
+### Behoben
+- Vorschaudaten: Startseite zeigt den Website-Untertitel bzw. den Banner-Text statt des Seiteninhalts, als Bild
+  das Banner-Bild. Kleine Originalbilder (ältere Seiten) werden statt der 300-px-Vorschau verwendet.
+  og:image:width/height stimmen jetzt mit dem tatsächlichen Bild überein.
+
 ## [1.17.0] – 2026-12-10
 ### Neu
 - Vorschaudaten fürs Teilen (Open Graph) für WhatsApp, Facebook, Signal, Telegram & Co.: Titel, Kurztext und

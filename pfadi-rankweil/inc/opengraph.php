@@ -55,26 +55,27 @@ function pfadi_og_image_src( $id, $max_bytes = 300000 ) {
 	$file = get_attached_file( $id );
 	$meta = wp_get_attachment_metadata( $id );
 	$dir  = $file ? dirname( $file ) : '';
-	$sizes = array( 'large', 'medium_large', 'medium' );
-	foreach ( $sizes as $size ) {
-		if ( empty( $meta['sizes'][ $size ]['file'] ) ) {
-			continue;
-		}
-		$path = $dir . '/' . $meta['sizes'][ $size ]['file'];
-		$src  = wp_get_attachment_image_src( $id, $size );
-		if ( $src && ( ! file_exists( $path ) || filesize( $path ) <= $max_bytes ) ) {
-			return array( $src[0], (int) $src[1], (int) $src[2] );
-		}
-	}
-	// Keine Zwischengröße (kleines Original, SVG …): Original, wenn es nicht zu groß ist.
-	if ( $file && file_exists( $file ) && filesize( $file ) <= $max_bytes * 2 ) {
-		$src = wp_get_attachment_image_src( $id, 'full' );
-		if ( $src ) {
-			return array( $src[0], (int) $src[1], (int) $src[2] );
+	$base = trailingslashit( dirname( wp_get_attachment_url( $id ) ) );
+	$fits = static function ( $path ) use ( $max_bytes ) {
+		return ! file_exists( $path ) || filesize( $path ) <= $max_bytes;
+	};
+	// Große Zwischengrößen zuerst. Maße aus den Metadaten (nicht von der Inhaltsbreite gekürzt).
+	foreach ( array( 'large', 'medium_large' ) as $size ) {
+		$s = $meta['sizes'][ $size ] ?? null;
+		if ( ! empty( $s['file'] ) && $fits( $dir . '/' . $s['file'] ) ) {
+			return array( $base . rawurlencode( $s['file'] ), (int) $s['width'], (int) $s['height'] );
 		}
 	}
-	// Sonst die kleinste vorhandene Zwischengröße.
-	$src = wp_get_attachment_image_src( $id, 'medium' );
+	// Dann das Original, wenn es nicht zu groß ist (oft bei kleinen, älteren Bildern).
+	if ( $file && file_exists( $file ) && filesize( $file ) <= $max_bytes * 2 && ! empty( $meta['width'] ) ) {
+		return array( wp_get_attachment_url( $id ), (int) $meta['width'], (int) $meta['height'] );
+	}
+	// Sonst die mittlere Größe.
+	$s = $meta['sizes']['medium'] ?? null;
+	if ( ! empty( $s['file'] ) ) {
+		return array( $base . rawurlencode( $s['file'] ), (int) $s['width'], (int) $s['height'] );
+	}
+	$src = wp_get_attachment_image_src( $id, 'full' );
 	return $src ? array( $src[0], (int) $src[1], (int) $src[2] ) : null;
 }
 
@@ -88,7 +89,12 @@ function pfadi_og_first_content_image( $post ) {
 
 /** Kurzbeschreibung aus Auszug oder Text, ohne HTML und Shortcodes. */
 function pfadi_og_description() {
-	if ( is_singular() ) {
+	if ( is_front_page() ) {
+		$text = get_bloginfo( 'description' );
+		if ( '' === trim( $text ) ) {
+			$text = pfadi_mod( 'pfadi_hero_text', '' );
+		}
+	} elseif ( is_singular() ) {
 		$post = get_queried_object();
 		$text = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
 		$text = wp_strip_all_tags( strip_shortcodes( excerpt_remove_blocks( $text ) ) );
@@ -119,6 +125,7 @@ function pfadi_og_tags() {
 	if ( is_front_page() ) {
 		$title = $site;
 		$url   = home_url( '/' );
+		$image = pfadi_og_image_src( pfadi_mod( 'pfadi_hero_image', 0 ) );
 	} elseif ( is_singular() ) {
 		$post  = get_queried_object();
 		$title = wp_strip_all_tags( get_the_title( $post ) );
