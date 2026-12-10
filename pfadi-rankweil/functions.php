@@ -350,3 +350,29 @@ function pfadi_lightbox_only_in_content( $parsed_block ) {
 	return $parsed_block;
 }
 add_filter( 'render_block_data', 'pfadi_lightbox_only_in_content' );
+
+/**
+ * „Bearbeiten“-Knopf am Ende von Beiträgen und Seiten – nur für angemeldete Personen,
+ * die genau diesen Inhalt bearbeiten dürfen. Besucher sehen nichts davon.
+ */
+function pfadi_edit_button( $content ) {
+	if ( ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$id = get_the_ID();
+	if ( ! $id || get_queried_object_id() !== $id || ! current_user_can( 'edit_post', $id ) ) {
+		return $content;
+	}
+	$link = get_edit_post_link( $id );
+	if ( ! $link ) {
+		return $content;
+	}
+	$label = 'page' === get_post_type( $id ) ? __( 'Seite bearbeiten', 'pfadi-rankweil' ) : __( 'Beitrag bearbeiten', 'pfadi-rankweil' );
+	return $content . sprintf(
+		'<p class="edit-link"><a href="%1$s">%2$s<span>%3$s</span></a></p>',
+		esc_url( $link ),
+		pfadi_icon( 'edit' ), // phpcs:ignore
+		esc_html( $label )
+	);
+}
+add_filter( 'the_content', 'pfadi_edit_button', 99 );
