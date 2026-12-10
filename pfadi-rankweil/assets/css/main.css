@@ -617,6 +617,12 @@ a.stufe:hover .stufe__more .icon { transform: translateX(4px); }
 .wp-lightbox-overlay button:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; }
 .wp-lightbox-overlay img { border-radius: 8px; }
 .wp-lightbox-container img { cursor: zoom-in; }
+/* Touch-Geräte: WordPress blendet das Vergrößern-Symbol bei :hover ein. iPhone/iPad werten dann den ersten
+   Tipp nur als „Drüberfahren“ – erst der zweite öffnet das Bild. Ohne Maus bleibt das Symbol daher
+   unverändert (unsichtbar, für Screenreader weiter vorhanden), und ein Tipp genügt. */
+@media (hover: none) {
+	.wp-lightbox-container button.lightbox-trigger { opacity: 0 !important; transition: none !important; }
+}
 .wp-block-button__link { border-radius: 999px; background: var(--c-accent); font-weight: 700; padding: .85em 1.5em; }
 .is-style-outline .wp-block-button__link { color: var(--c-link); border-color: currentColor; background: none; }
 .alignwide { margin-left: calc(-1 * min(8vw, 120px)); margin-right: calc(-1 * min(8vw, 120px)); max-width: none; }

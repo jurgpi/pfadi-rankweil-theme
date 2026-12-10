@@ -8,6 +8,12 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.15.1] – 2026-12-10
+### Behoben
+- iPhone/iPad: Fotos in Beiträgen und Galerien öffnen sich mit einem Tipp statt zwei. Das Vergrößern-Symbol
+  von WordPress, das bei Mausberührung erscheint, bleibt auf Touch-Geräten unverändert – Safari wertete den
+  ersten Tipp sonst nur als „Drüberfahren“.
+
 ## [1.15.0] – 2026-12-09
 ### Neu
 - Stufen-Kacheln auf der Startseite: zwei Links je Stufe statt einem – z. B. „Wichtel“ und „Wölflinge“.
