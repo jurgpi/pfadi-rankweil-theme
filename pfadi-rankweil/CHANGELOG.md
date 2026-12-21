@@ -8,6 +8,13 @@ Versionsschema `MAJOR.MINOR.PATCH`:
 Die Versionsnummer steht nur im Kopf von `style.css`. Neue Version bauen:
 `tools/build.ps1 -Bump patch|minor|major` (siehe README).
 
+## [1.17.2] – 2026-12-21
+### Sicherheit
+- Vorschaudaten: Passwortgeschützte Beiträge geben ohne Passwort weder Text noch Fotos aus dem Inhalt preis.
+### Behoben
+- Vorschaudaten: Startseite ohne Website-Untertitel und Banner-Text verwendet den Text der Infoleiste.
+- Vorschaubilder mit Umlauten im Dateinamen bekommen eine codierte Adresse.
+
 ## [1.17.1] – 2026-12-10
 ### Behoben
 - Vorschaudaten: Startseite zeigt den Website-Untertitel bzw. den Banner-Text statt des Seiteninhalts, als Bild

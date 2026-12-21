@@ -68,7 +68,7 @@ function pfadi_og_image_src( $id, $max_bytes = 300000 ) {
 	}
 	// Dann das Original, wenn es nicht zu groß ist (oft bei kleinen, älteren Bildern).
 	if ( $file && file_exists( $file ) && filesize( $file ) <= $max_bytes * 2 && ! empty( $meta['width'] ) ) {
-		return array( wp_get_attachment_url( $id ), (int) $meta['width'], (int) $meta['height'] );
+		return array( $base . rawurlencode( wp_basename( $file ) ), (int) $meta['width'], (int) $meta['height'] );
 	}
 	// Sonst die mittlere Größe.
 	$s = $meta['sizes']['medium'] ?? null;
@@ -94,9 +94,13 @@ function pfadi_og_description() {
 		if ( '' === trim( $text ) ) {
 			$text = pfadi_mod( 'pfadi_hero_text', '' );
 		}
+		if ( '' === trim( wp_strip_all_tags( (string) $text ) ) ) {
+			$text = pfadi_mod( 'pfadi_topbar_text', 'Allzeit bereit! – Pfadfinder*innen in Rankweil' );
+		}
 	} elseif ( is_singular() ) {
 		$post = get_queried_object();
-		$text = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+		// Passwortgeschützt: nichts aus dem Beitrag verraten.
+		$text = post_password_required( $post ) ? '' : ( has_excerpt( $post ) ? $post->post_excerpt : $post->post_content );
 		$text = wp_strip_all_tags( strip_shortcodes( excerpt_remove_blocks( $text ) ) );
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$text = wp_strip_all_tags( term_description() );
@@ -132,7 +136,7 @@ function pfadi_og_tags() {
 		$url   = get_permalink( $post );
 		$type  = 'post' === $post->post_type ? 'article' : 'website';
 		$thumb = get_post_thumbnail_id( $post );
-		if ( ! $thumb ) {
+		if ( ! $thumb && ! post_password_required( $post ) ) {
 			$thumb = pfadi_og_first_content_image( $post );
 		}
 		if ( $thumb ) {
